@@ -19,15 +19,16 @@ the original EDK2 module and the implementation for the newly introduced
 processor architecture. It may require further discussions with EDK2
 module maintainers.
 
-NOTE: **Arch**: Refers to the Processor Architecture +
-**Module**: Refer to the EDK2 module +
-**X86**: Refers to both IA32 and X64
+== Reconstuct an Existing Edk2 Module for the Below Reasons
 
-== The Reason to Reconstuct a Existing Edk2 Module
-
-=== When there is a processor arcitecture difference
+=== When there is a Processor arcitecture difference
 
 === When there is a vendor implementation difference for the same processor Architecture
+
+NOTE: **Arch**: Refers to the Processor Architecture +
+**Module**: Refer to the EDK2 module +
+**X86**: Refers to both IA32 and X64 +
+Use above terms to make the simplicity of following sections.
 
 == The Principles to Create the X86 Folder in the Existing EDK2 Module
 
