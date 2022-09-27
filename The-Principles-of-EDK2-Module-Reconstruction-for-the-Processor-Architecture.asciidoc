@@ -1,4 +1,6 @@
 :sectnums:
+
+[abstract]
 == Preface
 
 The principle is mainly for UefiCpuPKg, but the same principle may be applied
@@ -21,16 +23,18 @@ NOTE: **Arch**: Refers to the Processor Architecture +
 **Module**: Refer to the EDK2 module +
 **X86**: Refers to both IA32 and X64
 
+== The Reason to Reconstuct a Existing Edk2 Module
+
+=== When there is a processor arcitecture difference
+
+=== When there is a vendor implementation difference for the same processor Architecture
+
 == The Principles to Create the X86 Folder in the Existing EDK2 Module
-When to create the arch folder on the existing EDK2 Module?
-
-=== CPU Arcitecture Difference
-
-=== Vendor Implementation Difference
 
 === When a X86-vendor’s implementation is newly introduced to the existing module
 '''
 
+[abstract]
 ==== _The folder reconstruction_
 
 . If the module is obviously used by IA32/X64 only
@@ -42,6 +46,7 @@ the module already has multiple archs:
 * Create an X86 folder
 * Create X86-vendor’s stuff under the X86 folder
 
+[abstract]
 ==== _The files reconstruction_
     
 . The module INF meta file
@@ -82,10 +87,12 @@ module
 === When a new arch’s implementation is introduced to the existing module which was developed for the specific arch
 ''''
 
+[abstract]
 ==== _The folder reconstruction_
 * Create arch folder for the existing arch implementation
 * Create the arch folder for the newly introduced arch
 
+[abstract]
 ==== _The files reconstruction_
 
 . The module INF metafile
@@ -112,4 +119,4 @@ the source code and the module design architecture, so,
 
 * The common source files should be located under the root directory of the module
 
-== The Principles to Create the Arch-specific EDK2 Module
+== The Principles to Create a New Arch-specific EDK2 Module
