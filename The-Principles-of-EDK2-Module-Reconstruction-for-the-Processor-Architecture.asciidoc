@@ -1,4 +1,4 @@
-
+:sectnums:
 == Preface
 
 The principle is mainly for UefiCpuPKg, but the same principle may be applied
@@ -22,11 +22,16 @@ NOTE: **Arch**: Refers to the Processor Architecture +
 **X86**: Refers to both IA32 and X64
 
 == The Principles to Create the X86 Folder in the Existing EDK2 Module
+When to create the arch folder on the existing EDK2 Module?
 
-=== __When X86-vendor’s implementation is newly introduced to the existing module__
+=== CPU Arcitecture Difference
+
+=== Vendor Implementation Difference
+
+=== When a X86-vendor’s implementation is newly introduced to the existing module
 '''
 
-==== _The folder reconstruction:_
+==== _The folder reconstruction_
 
 . If the module is obviously used by IA32/X64 only
 * No need to create an X86 folder
@@ -37,9 +42,9 @@ the module already has multiple archs:
 * Create an X86 folder
 * Create X86-vendor’s stuff under the X86 folder
 
-==== _The files reconstruction:_
+==== _The files reconstruction_
     
-. ___The module INF metafile___
+. The module INF meta file
 * The existing INF metafile should be kept without relocation. Should not have
 an impact on the existing DSC/FDF file.
 * The newly introduced INF metafile should be located under the root directory
@@ -49,7 +54,7 @@ module file structure.
 
         <OriginalFileName><arch>.inf
 
-. ___Source files___ +
+. Source files +
 The new arch implementation is introduced to the module in order to leverage
 the source code and the module design architecture, so,
 * That is the contributor’s responsibility to review the source code and strip the
@@ -74,22 +79,22 @@ source file reconstruction.
 * The common source files should be located under the root directory of
 module
 
-=== __When a new arch’s implementation is introduced to the existing module which was developed for the specific arch:__
+=== When a new arch’s implementation is introduced to the existing module which was developed for the specific arch
 ''''
 
-==== _The folder reconstruction:_
+==== _The folder reconstruction_
 * Create arch folder for the existing arch implementation
 * Create the arch folder for the newly introduced arch
 
-==== _The files reconstruction:_
+==== _The files reconstruction_
 
-. ___The module INF metafile___
+. The module INF metafile
 * The existing INF file should be kept without the relocation. Should not have an impact on the existing DSC/FDF file.
 * The newly introduced INF metafile should be located under the root directory of the module with the file naming format as below. This keeps the consistent module file structure.
     
     <OriginalFileNaming><arch>.inf
 
-. ___Source files___
+. Source files
 The new arch implementation is introduced to this module in order to leverage
 the source code and the module design architecture, so,
 * That is the contributor’s responsibility to review the source code and strip the arch-dependent code away and put it into the arch-specific file. Leave the common code in the original file if there is no arch-specific wording in the file name. Create a common file for the common implementation otherwise.
@@ -106,3 +111,5 @@ the source code and the module design architecture, so,
 * That is the contributor’s responsibility to make sure the original INF metafile can properly pull in the source file from the arch-specific folder after the source file reconstruction.
 
 * The common source files should be located under the root directory of the module
+
+== The Principles to Create the Arch-specific EDK2 Module
