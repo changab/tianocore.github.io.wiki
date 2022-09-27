@@ -1,5 +1,6 @@
 
 # Preface
+
 The principle is mainly for UefiCpuPKg, but the same principle may be applied
 to the EDK2 module that has the processor architecture dependence (such as the
 BaseLib under MdePkg/Library). Most of the EDK2 modules under UefiCpuPkg were
@@ -16,26 +17,25 @@ the original EDK2 module and the implementation for the new introduced
 processor architecture. It may require further discussions with EDK2
 module maintainers.
 
-# Notations
-__[Arch]__ refers to the Processor Architecture <br>
-__[Module]__ refer to the EDK2 module <br>
-__[X86]__ refers to both IA32 and X64.
+NOTE: **Arch**: Refers to the Processor Architecture +
+**Module**: Refer to the EDK2 module +
+**X86**: Refers to both IA32 and X64
 
 # The Principles to Create the X86 Folder in the Existing EDK2 Module
 ## __When X86-vendor’s implementation is introduced to the existing module__
 
-### __The folder reconstruction:__
+### _The folder reconstruction:_
 
 - If the module is obviously used by IA32/X64 only
-    - No need to create X86 folder
-    - Create X86-vendor’s stuff under the root directory of module
+*   No need to create X86 folder
+*   Create X86-vendor’s stuff under the root directory of module
 
 - If the existing module is expected to accommodate the different archs or
 the module already has multiple archs:
-    - Create X86 folder
-    - Create X86-vendor’s stuff under X86 folder
+*   Create X86 folder
+*   Create X86-vendor’s stuff under X86 folder
 
-### __The files reconstruction:__
+### _The files reconstruction:_
     
 - ___The module INF metafile___
     - The existing INF metafile should be kept without relocation. Should not have the impacts to the existing DSC/FDF file.
