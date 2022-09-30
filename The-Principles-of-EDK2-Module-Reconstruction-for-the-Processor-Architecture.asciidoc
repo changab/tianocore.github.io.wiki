@@ -60,7 +60,7 @@ _Use the above terms to make the simplicity of the phrase in the following secti
 . If the existing module is expected to accommodate the different archs (eg., ARM) later:
 * Create an arch folder for vendors (e.g., X86 for both Intel and AMD).
 * Create vendor’s (e.g. AMD) source files under the arch (e.h., X86) folder. +
-See <<the_folders_reconstruction_2,The folder reconstruction>> and <<the_files_reconstruction_2,The files reconstruction>> for the new added arch.
+See <<the_folders_reconstruction_2,The folder reconstruction>> and <<the_files_reconstruction_2,The files reconstruction>> for the newly introduced arch.
 
 [#the_files_reconstruction_1]
 ==== _The files reconstruction_
@@ -86,7 +86,7 @@ Refer to section 4.2.5 for the File names guidelines. [TBD: Hyperlink is require
 * That is the contributor’s responsibility to make sure every INF file under the module directory can be
 built successfully after the source file reconstruction.
 
-.Example
+.Example: same-arch-but-different-vendor
 [source,C,indent=6]
 ----
 SmmCpuFeaturesLib\Ia32
@@ -133,7 +133,7 @@ common code in the original file or create a new file for the common implementat
 * That is the contributor’s responsibility to make sure every INF file under the module directory can be
 built successfully after the source file reconstruction.
 
-.Example, multiple archs module folders/files
+.Example: Multiple archs module folders/files
 [source,C,indent=6]
 ----
 CpuDxe\X86\IA32
@@ -143,7 +143,7 @@ CpuDxe\X86\IA32
       CpuDxe.inf
 ----
 
-.Example, multiple archs and vendors module folders/files
+.Example: Multiple archs and vendors module folders/files
 [source,C,indent=6]
 ----
 CpuDxe\X86\IA32
