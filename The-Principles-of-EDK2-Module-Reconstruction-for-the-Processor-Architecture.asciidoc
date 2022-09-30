@@ -68,7 +68,7 @@ See <<the_folders_reconstruction_2,The folder reconstruction>> and <<the_files_r
 . The module INF meta file
 * The existing INF meta file should be kept without relocation. Should not have
 an impact on the existing DSC/FDF file.
-* The newly introduced INF meta file should be located under the root directory. +
+* The newly introduced vendor INF meta file should be located under the root directory. +
 Refer to section 4.2.5 for the File names guidelines. [TBD: Hyperlink is required] 
 
 . Source files +
@@ -115,7 +115,7 @@ Refer to section 4.6 for the Directory names guidelines. [TBD: Hyperlink is requ
 
 . The module INF meta file
 * The existing INF file should be kept without the relocation. Should not have an impact on the existing DSC/FDF file.
-* The newly introduced INF meta file should be located under the root directory of the module. +
+* The newly introduced arch INF meta file (if any) should be located under the root directory of the module. +
 
 . Source files +
 The new arch implementation is introduced to this module in order to leverage
@@ -133,7 +133,7 @@ common code in the original file or create a new file for the common implementat
 * That is the contributor’s responsibility to make sure every INF file under the module directory can be
 built successfully after the source file reconstruction.
 
-.Example
+.Example, multiple archs module folders/files
 [source,C,indent=6]
 ----
 CpuDxe\X86\IA32
@@ -142,3 +142,17 @@ CpuDxe\X86\IA32
       \RiscV64\CpuDxe.c
       CpuDxe.inf
 ----
+
+.Example, multiple archs and vendors module folders/files
+[source,C,indent=6]
+----
+CpuDxe\X86\IA32
+          \X64
+          \CpuDxe.c
+          \AmdCpuDxe.c
+          \IntelCpuDxe.c
+      \RiscV64\CpuDxe.c
+      CpuDxe.inf    // use INF section arch modifier for RISC-V
+      CpuDxeAmd.inf // Separate INF for AMD
+----
+Refer to section 4.6 for the Directory names guidelines. [TBD: Hyperlink is required]
