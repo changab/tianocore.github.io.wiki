@@ -86,12 +86,14 @@ Refer to section 4.2.5 for the File names guidelines. [TBD: Hyperlink is require
 * That is the contributor’s responsibility to make sure every INF file under the module directory can be
 built successfully after the source file reconstruction.
 
+.Example
 [source,C,indent=6]
 ----
 SmmCpuFeaturesLib\Ia32
                  \X64
                  IntelSmmCpuFeaturesLib.c
                  AmdSmmCpuFeatureslib.c
+                 SmmCpuFeaturesLib.c
                  SmmCpuFeaturesLib.inf
                  SmmAmdSmmCpuFeaturesLib.inf
 ----
@@ -131,7 +133,12 @@ common code in the original file or create a new file for the common implementat
 * That is the contributor’s responsibility to make sure every INF file under the module directory can be
 built successfully after the source file reconstruction.
 
+.Example
 [source,C,indent=6]
 ----
-Dxc
+CpuDxe\X86\IA32
+          \X64
+          \CpuDxe.c
+      \RiscV64\CpuDxe.c
+      CpuDxe.inf
 ----
