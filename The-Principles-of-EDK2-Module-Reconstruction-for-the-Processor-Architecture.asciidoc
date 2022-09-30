@@ -88,7 +88,12 @@ built successfully after the source file reconstruction.
 
 [source,C,indent=6]
 ----
-SmmCpuFeaturesLib
+SmmCpuFeaturesLib\Ia32
+                 \X64
+                 IntelSmmCpuFeaturesLib.c
+                 AmdSmmCpuFeatureslib.c
+                 SmmCpuFeaturesLib.inf
+                 SmmAmdSmmCpuFeaturesLib.inf
 ----
 
 === When a new arch implementation is introduced to an existing module that was developed for the specific arch (e.g., IA32, X64, Arm, AArch64, RiscV64, LoongArch64)
