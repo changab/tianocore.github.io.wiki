@@ -140,7 +140,9 @@ CpuDxe\X86\IA32
           \X64
           \CpuDxe.c
       \RiscV64\CpuDxe.c
-      CpuDxe.inf
+      \ARM\CpuDxe.c
+      CpuDxeCommon.c // If required.
+      CpuDxe.inf     // Use INF section arch modifier for X86, RISC-V and ARM.
 ----
 
 .Example: Multiple archs and vendors module folders/files
@@ -152,7 +154,9 @@ CpuDxe\X86\IA32
           \AmdCpuDxe.c
           \IntelCpuDxe.c
       \RiscV64\CpuDxe.c
-      CpuDxe.inf    // use INF section arch modifier for RISC-V
-      CpuDxeAmd.inf // Separate INF for AMD
+      \ARM\CpuDxe.c
+      CpuDxeCommon.c  // If required.
+      CpuDxe.inf      // Use INF section arch modifier for X86, RISC-V and ARM.
+      CpuDxeAmd.inf   // Separate INF for AMD.
 ----
 Refer to section 4.6 for the Directory names guidelines. [TBD: Hyperlink is required]
