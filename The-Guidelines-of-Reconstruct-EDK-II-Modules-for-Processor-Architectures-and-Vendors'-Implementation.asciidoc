@@ -1,0 +1,262 @@
+:sectnums:
+
+= The Guidelines of Reconstruct EDK II Modules for Processor Architectures and Vendors' Implementation
+
+[abstract]
+== Preface
+
+This guidelines is mainly for UefiCpuPKg, but the same guidelines may be applied
+to the EDK II module that has the processor architecture dependence (such as the BaseLib
+under MdePkg/Library). Most of the EDK II modules under UefiCpuPkg were developed
+specifically for IA32/X64 architecture, which is necessary to reconstruct the folder or
+revise the source files to accommodate other processor architectures without impacting the
+existing platform (e.g. platform DSC or FDF meta files). The EDK II module reconstruction is
+also required for accommodating the same-arch-different-vendor’s implementation
+(e.g., Intel and AMD for the X86-based processors). +
+The EDK II module may be strictly developed based on the specific processor architecture,
+the newly introduced implementation for other processor architectures may consider
+having a separate EDK II module instance. Not all of the EDK II modules reconstruction can
+exactly meet the guidelines mentioned below, that depends on the delta between the original EDK
+II module and the implementation for the newly introduced processor architecture. It may require
+further discussions with the EDK II module maintainers.
+
+====
+Refer to EDK II C Coding Standard Specification section 4.2 and 4.3.5 for the Directory names
+guidelines. [TBD: Hyperlink is required]
+====
+
+[abstract]
+== Create a New Module for the Processor Architecture and Vendor
+
+Creating a new module for the processor architecture is relatively simple than
+<<reconstruct_existing_module, Reconstruct an existing module for accommodating the newly
+introduced processor architecture>>. +
+
+The following sections are mainly for reconstructing the existing EDK II modules.
+
+[abstract]
+[#reconstruct_existing_module]
+== Reconstruct an Existing EDK II Module for the Processor Architecture or Vendor implementationdifference
+
+Although the EDK II C Coding Standard Specification defines the File and Directory names
+guidelines, the reconstruction may not be fully compliant with the specification due to the
+module was developed before the guidelines. That is the contributor's responsibility to make
+sure the reconstruction does not impact the existing platform (such as platform DSC and FDF
+files) for supporting the processor architecture or vendor implementation difference.
+
+.. *The processor architecture difference* +
+When there is a newly introduced processor architecture, the architectural difference may
+require a new module if the delta between processor architectures is huge. Or it can leverage
+the existing module design in order to share the implementation. Usually, EDK II processor
+architecture modules are abstracted into the interface and the implementation. This design can
+flexibly adopt the differentiation of processor architecture implementations in the library
+instance. Therefore, either introducing a library instance that provides the implementation or
+creating a new module for the newly introduced processor architecture could be a solution for
+reconstruction.
+
+.. *The vendor implementation difference for the same processor architecture* +
+When there is a vendor (which is the _same-arch-different-vendor_) implementation difference (e.
+g., Intel and AMD), reconstruction on the existing module is required to leverage the module
+implementation unless the delta is huge.
+
+NOTE: **Arch**: Refers to the Processor Architecture +
+**Module**: Refer to the EDK II module +
+**X86**: Implies both IA32 and X64 +
+**Vendor**: Refers to the "same-arch-but-different-vendor" +
+_Use the above terms to make the simplicity of the phrase in the following sections._
+
+== The Principles to Create an Arch Folder in the Existing EDK II Module
+
+=== When a vendor’s implementation is newly introduced to an existing module
+'''
+.Example: Take UefCpuPkg/SmmCpuFeaturesLib as an example
+[source,C,indent=0]
+----
+/* SmmCpuFeaturesLib was developed specifically for X86 arch Intel. */
+
+SmmCpuFeaturesLib\Ia32\SmiEntry.nasm
+                 \X64\SmiEntry.nasm
+                 \SmmCpuFeaturesLib.c
+                 \SmmCpuFeaturesLibCommon.c  // X86 Intel implementation
+                 \SmmCpuFeaturesLib.inf      // X86 Intel INF file
+----
+
+[#the_folders_reconstruction_1]
+==== _The folders reconstruction_
+
+. If the module is obviously used by the specific arch only (e.g. X86)
+* No need to create an arch folder (e.g. Ia32_X64).
+
+. If the existing module is expected to accommodate the different archs (eg., ARM) later:
+* Either create an arch folder for the _same-arch-different-vendor_ (e.g., Ia32_X64 for both
+Intel and AMD), or just have the new added vendor's (e.g., AMD) implementation at the same
+directory level of the original implementation.
+
+* Create the arch folder when the newly introduced arch (e.g., Arm_AArch64) implementation is
+added to the module. +
+See <<the_folders_reconstruction_2,The folder reconstruction>> and <<the_files_reconstruction_2,
+The files reconstruction>> for the newly introduced arch.
+
+[source,C,indent=2]
+----
+SmmCpuFeaturesLib\Ia32_X64\{X86 source files}
+                 \Arm\{Arm source files}
+or,
+SmmCpuFeaturesLib\Arm\{Arm source files}
+                 \{X86 source files}
+----
+
+[#the_files_reconstruction_1]
+==== _The files reconstruction_
+    
+. The module INF meta file
+* The existing INF meta file should be kept without relocation. Should not have
+an impact on the existing DSC/FDF file.
+* The newly introduced vendor INF meta file should be located under the root directory. +
+
+. Source files +
+The vendor implementation is introduced to the module in order to leverage
+the source code and the module design architecture, so,
+
+* That is the contributor’s responsibility to review the source code and strip the
+vendor-specific code away and put it into the vendor-specific file. Leave the
+common code in the original file or create a new file for the common implementation.
+Discussion with maintainers may be required. +
+
+* The common source files that are shared between vendors should be located under the root
+directory or the arch folder depends on how the module folder is constructed. +
+
+* The newly added vendor source files could be located under the module root directory or under
+the arch folder depends on how the module folder is constructed.
+
+* That is the contributor’s responsibility to make sure every INF file under the module
+directory can be built successfully after the source file reconstruction.
+
+.Example: same-arch-different-vendor library reconstruction
+[source,C,indent=6]
+----
+//
+// Same arch vendors source files located under module root
+//
+SmmCpuFeaturesLib\Ia32\SmiEntry.nasm
+                 \X64\SmiEntry.nasm
+                 \IntelSmmCpuFeaturesLib.c
+                 \AmdSmmCpuFeatureslib.c
+                 \SmmCpuFeaturesLib.c
+                 \SmmCpuFeaturesLibCommon.c
+                 \SmmCpuFeaturesLib.inf
+                 \SmmAmdSmmCpuFeaturesLib.inf
+                 //
+                 // Add another arch later on.
+                 //
+                 \Smm{another arch}SmmCpuFeaturesLib.inf  
+                 \{another arch}\
+or,
+//
+// The arch source files located under the arch folder
+//
+SmmCpuFeaturesLib\Ia32_X64\Ia32\SmiEntry.nasm
+                          \X64\\SmiEntry.nasm
+                          \IntelSmmCpuFeaturesLib.c
+                          \AmdSmmCpuFeatureslib.c
+                 \SmmCpuFeaturesLib.c
+                 \SmmCpuFeaturesLibCommon.c
+                 \SmmCpuFeaturesLib.inf
+                 \SmmAmdSmmCpuFeaturesLib.inf
+                 //
+                 // Add another arch later on.
+                 //
+                 \{another arch folder}\
+                 \Smm{another arch}SmmCpuFeaturesLib.inf 
+----
+
+=== When arch implementation is newly introduced to an existing module
+''''
+
+.Example: Take UefCpuPkg/CpuDxe as an example
+[source,C,indent=0]
+----
+/* CpuDxe was developed specifically for X86 arch Intel. */
+
+CpuDxe\Ia32\CpuAsm.nasm
+      \X64\CpuAsm.nasm
+      \CpuDxe.c     // X86 Intel implementation
+      \cpuDxe.inf   // X86 Intel INF file
+----
+
+[#the_folders_reconstruction_2]
+[abstract]
+==== _The folder reconstruction_
+* Create arch folder for the existing arch implementation, or leave the the existing arch
+implementation at where it is. +
+* Create the arch folder for the newly introduced arch
+
+[#the_files_reconstruction_2]
+[abstract]
+==== _The files reconstruction_
+
+. The module INF meta file
+* The existing INF file should be kept without the relocation. Should not have an impact on the
+existing DSC/FDF file.
+* The newly introduced arch INF meta file (if any) should be located under the root directory of
+the module. +
+
+. Source files +
+The new arch implementation is introduced to this module in order to leverage
+the source code and the module design architecture, so,
+
+* That is the contributor’s responsibility to review the source code and strip the
+arch-dependent code away and put it into the arch-specific source file. Leave the
+common code in the original file or create a new file for the common implementation. Discussion
+with maintainers may be required. +
+
+* The common source files that are shared between archs should be located under the module root
+directory.
+
+* That is the contributor’s responsibility to relocate the existing arch-specific source files
+to the arch-specific folder if contributor creates an arch folder for it. +
+
+* The new arch-specific source files should be located under the newly introduced arch folder.
+
+* That is the contributor’s responsibility to make sure every INF file under the module root
+directory can be built successfully after the source file reconstruction.
+
+.Example: Multiple archs module folders/files
+[source,C,indent=6]
+----
+CpuDxe\IA32\CpuAsm.nasm
+      \X64\CpuAsm.nasm
+      \CpuDxe.c              // X86 Intel implementation
+      \RiscV64\CpuDxe.c      // Riscv64 implementation
+      \ARM\CpuDxe.c          // ARM implementation
+      \LoongArch64\CpuDxe.c  // LoongArch64 implementation
+      CpuDxeCommon.c         // If required.
+      CpuDxe.inf             // Use INF section arch modifier for X86, RISC-V and ARM.
+Or,
+CpuDxe\Ia32_X64\IA32\CpuAsm.nasm
+               \X64\CpuAsm.nasm
+               \CpuDxe.c     // X86 Intel implementation
+      \RiscV64\CpuDxe.c      // Riscv64 implementation
+      \ARM\CpuDxe.c          // LoongArch64 implementation
+      \LoongArch64\CpuDxe.c  // LoongArch64 implementation
+      CpuDxeCommon.c         // If required, common implementation shared by all archs
+      CpuDxe.inf             // Use INF section arch modifier for X86, RISC-V, ARM and
+                             // LoongArch64
+----
+
+.Example: Multiple archs and vendors module folders/files
+[source,C,indent=6]
+----
+CpuDxe\IA32_X64\IA32\CpuAsm.nasm
+               \X64\CpuAsm.nasm
+               \CpuDxe.c          // X86 common implementation
+               \AmdCpuDxe.c       // X86 AMD implementation
+               \IntelCpuDxe.c     // X86 Intel implementation
+      \RiscV64\CpuDxe.c           // Riscv64 implementation
+      \ARM\CpuDxe.c               // ARM implementation
+      \LoongArch64\CpuDxe.c       // LoongArch64 implementation
+      CpuDxeCommon.c              // If required, common implementation shared by all archs
+      CpuDxe.inf                  // Use INF section arch modifier for X86, RISC-V, ARM and
+                                  // LoongArch64
+      CpuDxeAmd.inf               // Separate INF for X86 vendor AMD.
+----
