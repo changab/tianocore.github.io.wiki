@@ -1,7 +1,5 @@
 :sectnums:
 
-= The Guidelines of Reconstruct EDK II Modules for Processor Architectures and Vendors' Implementation
-
 [abstract]
 == Preface
 
